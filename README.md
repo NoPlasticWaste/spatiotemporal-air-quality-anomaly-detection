@@ -29,15 +29,37 @@ For data acquisition and storage instructions, see data/README.md.
 ```
 crea-anomaly-detection/
 ├── data/
-│   ├── raw/                # Raw CSV files from CREA
-│   ├── processed/          # Cleaned & merged data
-│   └── README.md
-├── notebooks/              # Jupyter notebooks
-├── src/                    # Python scripts (utils.py, etc.)
-├── config/                 # Configuration files
-├── reports/                # Analysis reports
-├── figures/                # Visualization outputs
-├── requirements.txt
+│   ├── raw/                         # Raw PM2.5 measurements and station metadata
+│   ├── processed/                   # Cleaned, merged, and analysis-ready data
+│   └── README.md                    # Data acquisition and preparation notes
+│
+├── notebooks/
+│   ├── 01_data_preparation_and_cleaning.ipynb
+│   ├── 02_exploratory_data_analysis.ipynb
+│   ├── 03_baseline_zscore.ipynb
+│   ├── 04_isolation_forest.ipynb
+│   ├── 05_benford.ipynb
+│   ├── 06_tsad_hourly.ipynb
+│   ├── 07_lof.ipynb
+│   ├── 08_frozen_values.ipynb
+│   ├── 09_slsh_classification.ipynb
+│   ├── 10_dbscan.ipynb
+│   ├── 11_autoencoder.ipynb
+│   ├── 12_meteorology_aware_spatiotemporal_anomaly_detection.ipynb
+│   ├── A_consensus.ipynb
+│   └── B_gfed5_crossref.ipynb
+│   └── C_dust_crossref.ipynb
+│
+├── src/                             # Reusable Python functions and utilities
+│
+├── config/                          # Analysis configuration and parameters
+│
+├── reports/                         # Reports and methodological documentation
+│
+├── figures/                         # Generated figures and visual outputs
+│
+├── requirements.txt                 # Python dependencies
+│
 └── README.md
 ```
 
@@ -79,15 +101,43 @@ jupyter notebook
 
 ## Analysis Workflow
 
-The project follows a notebook-based analytical pipeline:
-
-| Notebook | Description |
-|---|---|
-| `01_EDA_data_preparation_and_cleaning` | Data cleaning, validation, and exploratory analysis |
-| `02_TSAD_spatial_analysis` | Spatial anomaly detection using TSAD method (ADF framework) |
-| `03_TSAD_china_all_timeslices` | TSAD applied across all time slices for China stations |
-| `04_decompose_anomaly_china` | Temporal anomaly detection via seasonal decomposition (statsmodels) |
-| `05_multimetrics_anomaly_china` | Multi-method detection: Z-Score, IQR, and Isolation Forest |
+PM2.5 Measurements + Station Metadata
+                │
+                ▼
+      Data Preparation & Cleaning
+                │
+                ▼
+       Exploratory Data Analysis
+                │
+                ▼
+     ┌──────────────────────────────┐
+     │ Multiple Anomaly Perspectives │
+     └──────────────────────────────┘
+                │
+      ┌─────────┼─────────┬──────────┐
+      ▼         ▼         ▼          ▼
+ Statistical   Machine   Temporal   Reporting
+  Methods     Learning    /Spatial    Patterns
+      │         │         │          │
+      └─────────┴─────────┴──────────┘
+                │
+                ▼
+    Meteorology-Aware Analysis
+                │
+                ▼
+      Cross-Method Consensus
+                │
+                ▼
+   Environmental Cross-Reference
+      ┌─────────┴──────────┐
+      ▼                    ▼
+    GFED5 /              HYSPLIT
+   MERRA-2           
+      │                    │
+      └─────────┬──────────┘
+                ▼
+      Prioritised Candidates
+       for Further Review
 
 Key Skills Demonstrated
 
