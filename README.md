@@ -101,6 +101,7 @@ jupyter notebook
 
 ## Analysis Workflow
 
+```text
 PM2.5 Measurements + Station Metadata
                 │
                 ▼
@@ -110,9 +111,7 @@ PM2.5 Measurements + Station Metadata
        Exploratory Data Analysis
                 │
                 ▼
-     ┌──────────────────────────────┐
-     │ Multiple Anomaly Perspectives │
-     └──────────────────────────────┘
+      Multiple Anomaly Perspectives
                 │
       ┌─────────┼─────────┬──────────┐
       ▼         ▼         ▼          ▼
@@ -125,19 +124,20 @@ PM2.5 Measurements + Station Metadata
     Meteorology-Aware Analysis
                 │
                 ▼
-      Cross-Method Consensus
+       Cross-Method Consensus
                 │
                 ▼
    Environmental Cross-Reference
-      ┌─────────┴──────────┐
-      ▼                    ▼
-    GFED5 /              HYSPLIT
-   MERRA-2           
-      │                    │
-      └─────────┬──────────┘
+          ┌─────┴─────┐
+          ▼           ▼
+       GFED5 /     HYSPLIT
+       MERRA-2
+          │           │
+          └─────┬─────┘
                 ▼
       Prioritised Candidates
-       for Further Review
+         for Further Review
+```
 
 Key Skills Demonstrated
 
