@@ -18,3 +18,6 @@ venv/
 *.egg-info/
 
 scripts/MERRA-2/.netrc
+
+# Local project instructions
+CLAUDE.md
